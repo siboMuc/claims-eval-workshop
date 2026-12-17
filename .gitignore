@@ -1,0 +1,8 @@
+node_modules/
+.workshop/
+dist/
+test-results/
+playwright-report/
+*.zip
+*.log
+.DS_Store
