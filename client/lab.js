@@ -212,8 +212,11 @@ export function lab({ root, api, save, state, notice, escape }) {
       if (!button || step === active) return { invalid: `${labels[step]} is not possible here. ${!active ? 'Open a claim first.' : `Check the preceding clicks for ${active}.`}` };
       result = `${prefix} · ${labels[step]}`;
       root.querySelector('#result').textContent = result;
-      button.classList.add('playing');
-      await new Promise(resolve => setTimeout(resolve, 65));
+      // Hidden tabs throttle timers; only pause when someone can see the click.
+      if (document.visibilityState === 'visible') {
+        button.classList.add('playing');
+        await new Promise(resolve => setTimeout(resolve, 65));
+      }
       generatedButton = button;
       button.click();
       generatedButton = null;

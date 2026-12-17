@@ -84,8 +84,14 @@ root.addEventListener('input', event => page?.input?.(event.target));
 root.addEventListener('change', event => {
   if (!busy && page?.change) handle(() => page.change(event.target));
 });
+document.querySelector('.skip').onclick = event => {
+  event.preventDefault();
+  root.focus();
+  root.scrollIntoView();
+};
 function navigate() {
   navigating = busy;
+  if (busy && root.inert) notice('Finishing this journey before switching rounds.');
   if (busy || !state) return;
   handle(async () => {
     await page.flush?.();

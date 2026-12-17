@@ -118,6 +118,36 @@ test('seed 17: missing rule, shrink, illegal removal, identical replay and corre
   await expect(steps.first()).toHaveText('Open W18');
 });
 
+test('hidden canvas skips animation timers and honours the latest round navigation', async ({ page }) => {
+  await page.goto('/');
+  await expect(by(page, 'Run journeys')).toBeEnabled();
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'visibilityState', { get: () => 'hidden' });
+    const schedule = window.setTimeout;
+    window.setTimeout = (callback, delay, ...args) => schedule(callback, Math.max(1000, delay), ...args);
+  });
+  let steps = 0;
+  const gate = Promise.withResolvers();
+  await page.route('**/api/step', async route => {
+    steps++;
+    await gate.promise;
+    await route.continue();
+  });
+  await by(page, 'Run journeys').click();
+  await expect.poll(() => steps).toBe(1);
+  await page.getByRole('link', { name: /Compare A/ }).click();
+  await page.getByRole('link', { name: /Eval desk/ }).click();
+  await expect(page.locator('#workspace')).toHaveAttribute('aria-busy', 'true');
+  gate.resolve();
+  await expect(page.locator('#entry')).toBeVisible({ timeout: 15_000 });
+  expect(steps).toBeGreaterThan(80);
+  await expect(page.locator('nav [aria-current]')).toHaveAttribute('href', '#eval');
+  await page.locator('.skip').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#workspace')).toBeFocused();
+  await expect(page).toHaveURL(/#eval$/);
+});
+
 test('mutation and missing enabled controls are detected independently', async ({ page }) => {
   await page.goto('/');
   await page.getByText('Optional · Change a rule').click();
