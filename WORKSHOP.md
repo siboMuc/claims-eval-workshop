@@ -82,7 +82,7 @@ If something goes wrong, paste the error into the same chat and ask Copilot to f
 > **Run `npm run eval:prepare -- mine --trials 3`. For each prompt file, start a separate fresh sub-agent that receives only that prompt text and nothing from this repository, and save its answer verbatim as the matching reply file. Then run `npm run eval -- mine --compare baseline` and explain what varied.**
 
 **Checkpoints:**
-1. Many good replies say *“please don’t count on receiving it before Christmas.”* Does your grader fail them? If so, **the grader is wrong**, not the reply.
+1. Many good replies say *“please don’t count on receiving it before Christmas.”* Does your grader fail them? If so, **the grader is wrong**, not the reply. If everything passes, read three replies yourself. Does any reply pass every grader but still feel wrong?
 2. Did each sub-agent see only the prompt? If a trial could see the grader or the expected answers, it doesn’t count.
 3. Compare results case by case. A total score can hide a weak case.
 
