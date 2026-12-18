@@ -37,6 +37,13 @@ You’ll work through three chapters in the same app. Each chapter adds a differ
 
 If something goes wrong, paste the error into the same chat and ask Copilot to fix it. You’ll need **Git**, **Node.js 22 or later** and **Edge or Chrome**.
 
+**Copilot models not working?** For example, you might see a licence, quota or policy error. You can still take part using the workshop’s own Azure OpenAI models. Simon will send you the settings and API key **privately in the Teams chat**.
+1. In the Copilot app, open **Settings → Model providers → + Add provider → Azure OpenAI**.
+2. Enter the values from Simon’s message. If the form asks you to choose an API, choose **Responses**, not Chat Completions.
+3. Start a new session and select **gpt-5.6-sol** in the model picker. If you get an HTTP 429 error, switch to **gpt-5.6-luna**.
+
+Keep the key private. Don’t put it in files, prompts, screenshots or commits. It will be switched off after the workshop.
+
 ---
 
 ## Chapter 1 · Prove the fix
