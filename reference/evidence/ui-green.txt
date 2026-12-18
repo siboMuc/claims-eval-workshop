@@ -1,0 +1,11 @@
+> claims-eval-workshop@2.0.0-dev test:ui
+> playwright test
+
+
+Running 3 tests using 1 worker
+
+  ✓  1 tests/ui/claims.property.spec.js:4:1 › a paid receipt rules out requesting another one after every click (6.3s)
+  ✓  2 tests/ui/claims.property.spec.js:34:1 › W17 can go directly to review (262ms)
+  ✓  3 tests/ui/smoke.spec.js:3:1 › a case worker can open W17 from the inbox (305ms)
+
+  3 passed (7.7s)

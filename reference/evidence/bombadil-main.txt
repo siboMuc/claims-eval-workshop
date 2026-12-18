@@ -1,0 +1,23 @@
+neverAskTwice was violated:
+
+as of 00:00.000, it should always be the case that:
+
+() => !detail.current.received
+  || !detail.current.request
+
+however at 00:00.000:
+
+detail =
+  received: true
+  request: true
+
+
+Test finished, finding 1 violation!
+
+Inspect the test results using:
+
+  bombadil browser inspect 'main.bin'
+
+Reproduce this test using:
+
+  bombadil browser test 'http://127.0.0.1:4180/#claim/W17' 'claims.spec.ts' --width 1380 --height 1100 --headless --reproduce 'main.bin'

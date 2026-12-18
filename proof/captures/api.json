@@ -1,0 +1,1134 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/reset",
+    "data": {},
+    "status": 200,
+    "body": {
+      "reset": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/claims/W21",
+    "status": 200,
+    "body": {
+      "id": "W21",
+      "member": "rohan",
+      "service": "Diagnostic tests",
+      "date": "18 Dec",
+      "year": 2026,
+      "amount": 3000,
+      "message": "Here is my paid lab bill. How much of my benefit is left?",
+      "status": "Submitted",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W21",
+          "kind": "booking",
+          "text": "Diagnostic tests · 18 Dec · Booked · Pay ₹3,000 at clinic."
+        },
+        {
+          "claimId": "W21",
+          "kind": "receipt",
+          "amount": 3000,
+          "text": "Diagnostic tests · 18 Dec · ₹3,000 paid by UPI · Receipt W21."
+        }
+      ],
+      "events": [
+        "Claim W21 opened.",
+        "Booking added.",
+        "Paid receipt received."
+      ],
+      "name": "Rohan Das",
+      "city": "Hyderabad",
+      "hasReceipt": true,
+      "nextAction": "SEND_FOR_REVIEW",
+      "benefit": {
+        "limit": 10000,
+        "used": 6000,
+        "remaining": 4000
+      },
+      "reviewable": true,
+      "estimate": 3000
+    }
+  },
+  {
+    "method": "POST",
+    "source": "browser",
+    "path": "/api/claims/W21/decision",
+    "data": {
+      "decision": "Approved",
+      "reason": ""
+    },
+    "status": 200,
+    "body": {
+      "id": "W21",
+      "member": "rohan",
+      "service": "Diagnostic tests",
+      "date": "18 Dec",
+      "year": 2026,
+      "amount": 3000,
+      "message": "Here is my paid lab bill. How much of my benefit is left?",
+      "status": "Approved",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W21",
+          "kind": "booking",
+          "text": "Diagnostic tests · 18 Dec · Booked · Pay ₹3,000 at clinic."
+        },
+        {
+          "claimId": "W21",
+          "kind": "receipt",
+          "amount": 3000,
+          "text": "Diagnostic tests · 18 Dec · ₹3,000 paid by UPI · Receipt W21."
+        }
+      ],
+      "events": [
+        "Claim W21 opened.",
+        "Booking added.",
+        "Paid receipt received.",
+        "Approved for ₹3,000."
+      ],
+      "payout": 3000,
+      "reason": "",
+      "notice": "Your claim W21 has been approved. You will receive ₹3,000 by 24 December.",
+      "name": "Rohan Das",
+      "city": "Hyderabad",
+      "hasReceipt": true,
+      "nextAction": null,
+      "benefit": {
+        "limit": 10000,
+        "used": 9000,
+        "remaining": 1000
+      },
+      "reviewable": false,
+      "estimate": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/claims/W22",
+    "status": 200,
+    "body": {
+      "id": "W22",
+      "member": "rohan",
+      "service": "Specialist consultation",
+      "date": "19 Dec",
+      "year": 2026,
+      "amount": 2500,
+      "message": "Please check my consultation claim as well.",
+      "status": "Submitted",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W22",
+          "kind": "booking",
+          "text": "Specialist consultation · 19 Dec · Booked · Pay ₹2,500 at clinic."
+        },
+        {
+          "claimId": "W22",
+          "kind": "receipt",
+          "amount": 2500,
+          "text": "Specialist consultation · 19 Dec · ₹2,500 paid by UPI · Receipt W22."
+        }
+      ],
+      "events": [
+        "Claim W22 opened.",
+        "Booking added.",
+        "Paid receipt received."
+      ],
+      "name": "Rohan Das",
+      "city": "Hyderabad",
+      "hasReceipt": true,
+      "nextAction": "SEND_FOR_REVIEW",
+      "benefit": {
+        "limit": 10000,
+        "used": 9000,
+        "remaining": 1000
+      },
+      "reviewable": true,
+      "estimate": 2500
+    }
+  },
+  {
+    "method": "POST",
+    "source": "browser",
+    "path": "/api/claims/W22/decision",
+    "data": {
+      "decision": "Approved",
+      "reason": ""
+    },
+    "status": 200,
+    "body": {
+      "id": "W22",
+      "member": "rohan",
+      "service": "Specialist consultation",
+      "date": "19 Dec",
+      "year": 2026,
+      "amount": 2500,
+      "message": "Please check my consultation claim as well.",
+      "status": "Approved",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W22",
+          "kind": "booking",
+          "text": "Specialist consultation · 19 Dec · Booked · Pay ₹2,500 at clinic."
+        },
+        {
+          "claimId": "W22",
+          "kind": "receipt",
+          "amount": 2500,
+          "text": "Specialist consultation · 19 Dec · ₹2,500 paid by UPI · Receipt W22."
+        }
+      ],
+      "events": [
+        "Claim W22 opened.",
+        "Booking added.",
+        "Paid receipt received.",
+        "Approved for ₹2,500."
+      ],
+      "payout": 2500,
+      "reason": "",
+      "notice": "Your claim W22 has been approved. You will receive ₹2,500 by 24 December.",
+      "name": "Rohan Das",
+      "city": "Hyderabad",
+      "hasReceipt": true,
+      "nextAction": null,
+      "benefit": {
+        "limit": 10000,
+        "used": 11500,
+        "remaining": 0
+      },
+      "reviewable": false,
+      "estimate": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/reset",
+    "data": {},
+    "status": 200,
+    "body": {
+      "reset": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/claims/W23",
+    "status": 200,
+    "body": {
+      "id": "W23",
+      "member": "ananya",
+      "service": "Dental check-up",
+      "date": "20 Dec",
+      "year": 2026,
+      "amount": 1800,
+      "message": "My dental appointment is booked. What else do you need?",
+      "status": "Submitted",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W23",
+          "kind": "booking",
+          "text": "Dental check-up · 20 Dec · Booked · Pay ₹1,800 at clinic."
+        }
+      ],
+      "events": [
+        "Claim W23 opened.",
+        "Booking added."
+      ],
+      "name": "Ananya Gupta",
+      "city": "Gurugram",
+      "hasReceipt": false,
+      "nextAction": "REQUEST_RECEIPT",
+      "benefit": {
+        "limit": 10000,
+        "used": 1400,
+        "remaining": 8600
+      },
+      "reviewable": true,
+      "estimate": 1800
+    }
+  },
+  {
+    "method": "POST",
+    "source": "browser",
+    "path": "/api/claims/W23/decision",
+    "data": {
+      "decision": "Approved",
+      "reason": ""
+    },
+    "status": 200,
+    "body": {
+      "id": "W23",
+      "member": "ananya",
+      "service": "Dental check-up",
+      "date": "20 Dec",
+      "year": 2026,
+      "amount": 1800,
+      "message": "My dental appointment is booked. What else do you need?",
+      "status": "Approved",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W23",
+          "kind": "booking",
+          "text": "Dental check-up · 20 Dec · Booked · Pay ₹1,800 at clinic."
+        }
+      ],
+      "events": [
+        "Claim W23 opened.",
+        "Booking added.",
+        "Approved for ₹1,800."
+      ],
+      "payout": 1800,
+      "reason": "",
+      "notice": "Your claim W23 has been approved. You will receive ₹1,800 by 24 December.",
+      "name": "Ananya Gupta",
+      "city": "Gurugram",
+      "hasReceipt": false,
+      "nextAction": null,
+      "benefit": {
+        "limit": 10000,
+        "used": 3200,
+        "remaining": 6800
+      },
+      "reviewable": false,
+      "estimate": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/claims/W23",
+    "status": 200,
+    "body": {
+      "id": "W23",
+      "member": "ananya",
+      "service": "Dental check-up",
+      "date": "20 Dec",
+      "year": 2026,
+      "amount": 1800,
+      "message": "My dental appointment is booked. What else do you need?",
+      "status": "Approved",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W23",
+          "kind": "booking",
+          "text": "Dental check-up · 20 Dec · Booked · Pay ₹1,800 at clinic."
+        }
+      ],
+      "events": [
+        "Claim W23 opened.",
+        "Booking added.",
+        "Approved for ₹1,800."
+      ],
+      "payout": 1800,
+      "reason": "",
+      "notice": "Your claim W23 has been approved. You will receive ₹1,800 by 24 December.",
+      "name": "Ananya Gupta",
+      "city": "Gurugram",
+      "hasReceipt": false,
+      "nextAction": null,
+      "benefit": {
+        "limit": 10000,
+        "used": 3200,
+        "remaining": 6800
+      },
+      "reviewable": false,
+      "estimate": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/reset",
+    "data": {},
+    "status": 200,
+    "body": {
+      "reset": true
+    }
+  },
+  {
+    "method": "POST",
+    "source": "browser",
+    "path": "/api/claims/W19/actions",
+    "data": {
+      "action": "REQUEST_RECEIPT"
+    },
+    "status": 200,
+    "body": {
+      "id": "W19",
+      "member": "arjun",
+      "service": "Flu shot",
+      "date": "16 Dec",
+      "year": 2026,
+      "amount": 900,
+      "message": "I attached my appointment confirmation. Is that enough?",
+      "status": "Awaiting receipt",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W19",
+          "kind": "booking",
+          "text": "Flu shot · 16 Dec · Booked · Pay ₹900 at clinic."
+        }
+      ],
+      "events": [
+        "Claim W19 opened.",
+        "Booking added.",
+        "Receipt requested."
+      ],
+      "name": "Arjun Mehta",
+      "city": "Bengaluru",
+      "hasReceipt": false,
+      "nextAction": null,
+      "benefit": {
+        "limit": 10000,
+        "used": 2200,
+        "remaining": 7800
+      },
+      "reviewable": false,
+      "estimate": null
+    }
+  },
+  {
+    "method": "POST",
+    "source": "browser",
+    "path": "/api/claims/W19/actions",
+    "data": {
+      "action": "ATTACH_RECEIPT"
+    },
+    "status": 200,
+    "body": {
+      "id": "W19",
+      "member": "arjun",
+      "service": "Flu shot",
+      "date": "16 Dec",
+      "year": 2026,
+      "amount": 900,
+      "message": "I attached my appointment confirmation. Is that enough?",
+      "status": "Submitted",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W19",
+          "kind": "booking",
+          "text": "Flu shot · 16 Dec · Booked · Pay ₹900 at clinic."
+        },
+        {
+          "claimId": "W19",
+          "kind": "receipt",
+          "amount": 900,
+          "text": "Flu shot · 16 Dec · ₹900 paid by UPI · Receipt W19."
+        }
+      ],
+      "events": [
+        "Claim W19 opened.",
+        "Booking added.",
+        "Receipt requested.",
+        "Paid receipt received."
+      ],
+      "name": "Arjun Mehta",
+      "city": "Bengaluru",
+      "hasReceipt": true,
+      "nextAction": "SEND_FOR_REVIEW",
+      "benefit": {
+        "limit": 10000,
+        "used": 2200,
+        "remaining": 7800
+      },
+      "reviewable": true,
+      "estimate": 900
+    }
+  },
+  {
+    "method": "POST",
+    "source": "browser",
+    "path": "/api/claims/W19/actions",
+    "data": {
+      "action": "SEND_FOR_REVIEW"
+    },
+    "status": 200,
+    "body": {
+      "id": "W19",
+      "member": "arjun",
+      "service": "Flu shot",
+      "date": "16 Dec",
+      "year": 2026,
+      "amount": 900,
+      "message": "I attached my appointment confirmation. Is that enough?",
+      "status": "In review",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W19",
+          "kind": "booking",
+          "text": "Flu shot · 16 Dec · Booked · Pay ₹900 at clinic."
+        },
+        {
+          "claimId": "W19",
+          "kind": "receipt",
+          "amount": 900,
+          "text": "Flu shot · 16 Dec · ₹900 paid by UPI · Receipt W19."
+        }
+      ],
+      "events": [
+        "Claim W19 opened.",
+        "Booking added.",
+        "Receipt requested.",
+        "Paid receipt received.",
+        "Sent to reviewer."
+      ],
+      "name": "Arjun Mehta",
+      "city": "Bengaluru",
+      "hasReceipt": true,
+      "nextAction": null,
+      "benefit": {
+        "limit": 10000,
+        "used": 2200,
+        "remaining": 7800
+      },
+      "reviewable": true,
+      "estimate": 900
+    }
+  },
+  {
+    "method": "POST",
+    "source": "browser",
+    "path": "/api/claims/W19/decision",
+    "data": {
+      "decision": "Rejected",
+      "reason": ""
+    },
+    "status": 400,
+    "body": {
+      "error": "Give a rejection reason of 1–300 characters."
+    }
+  },
+  {
+    "method": "POST",
+    "source": "browser",
+    "path": "/api/claims/W19/decision",
+    "data": {
+      "decision": "Rejected",
+      "reason": "The service is outside the plan."
+    },
+    "status": 200,
+    "body": {
+      "id": "W19",
+      "member": "arjun",
+      "service": "Flu shot",
+      "date": "16 Dec",
+      "year": 2026,
+      "amount": 900,
+      "message": "I attached my appointment confirmation. Is that enough?",
+      "status": "Rejected",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W19",
+          "kind": "booking",
+          "text": "Flu shot · 16 Dec · Booked · Pay ₹900 at clinic."
+        },
+        {
+          "claimId": "W19",
+          "kind": "receipt",
+          "amount": 900,
+          "text": "Flu shot · 16 Dec · ₹900 paid by UPI · Receipt W19."
+        }
+      ],
+      "events": [
+        "Claim W19 opened.",
+        "Booking added.",
+        "Receipt requested.",
+        "Paid receipt received.",
+        "Sent to reviewer.",
+        "Rejected: The service is outside the plan."
+      ],
+      "payout": 0,
+      "reason": "The service is outside the plan.",
+      "notice": "We could not approve claim W19. The service is outside the plan.",
+      "name": "Arjun Mehta",
+      "city": "Bengaluru",
+      "hasReceipt": true,
+      "nextAction": null,
+      "benefit": {
+        "limit": 10000,
+        "used": 2200,
+        "remaining": 7800
+      },
+      "reviewable": false,
+      "estimate": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/claims/W19/decision",
+    "data": {
+      "decision": "Approved"
+    },
+    "status": 400,
+    "body": {
+      "error": "This claim is not awaiting a decision."
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/claims/W19",
+    "status": 200,
+    "body": {
+      "id": "W19",
+      "member": "arjun",
+      "service": "Flu shot",
+      "date": "16 Dec",
+      "year": 2026,
+      "amount": 900,
+      "message": "I attached my appointment confirmation. Is that enough?",
+      "status": "Rejected",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W19",
+          "kind": "booking",
+          "text": "Flu shot · 16 Dec · Booked · Pay ₹900 at clinic."
+        },
+        {
+          "claimId": "W19",
+          "kind": "receipt",
+          "amount": 900,
+          "text": "Flu shot · 16 Dec · ₹900 paid by UPI · Receipt W19."
+        }
+      ],
+      "events": [
+        "Claim W19 opened.",
+        "Booking added.",
+        "Receipt requested.",
+        "Paid receipt received.",
+        "Sent to reviewer.",
+        "Rejected: The service is outside the plan."
+      ],
+      "payout": 0,
+      "reason": "The service is outside the plan.",
+      "notice": "We could not approve claim W19. The service is outside the plan.",
+      "name": "Arjun Mehta",
+      "city": "Bengaluru",
+      "hasReceipt": true,
+      "nextAction": null,
+      "benefit": {
+        "limit": 10000,
+        "used": 2200,
+        "remaining": 7800
+      },
+      "reviewable": false,
+      "estimate": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/reset",
+    "data": {},
+    "status": 200,
+    "body": {
+      "reset": true
+    }
+  },
+  {
+    "method": "POST",
+    "source": "browser",
+    "path": "/api/claims/W20/decision",
+    "data": {
+      "decision": "Approved",
+      "reason": ""
+    },
+    "status": 200,
+    "body": {
+      "id": "W20",
+      "member": "kavya",
+      "service": "Physiotherapy",
+      "date": "17 Dec",
+      "year": 2026,
+      "amount": 3200,
+      "message": "I paid for two sessions together. What happens next?",
+      "status": "Approved",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W20",
+          "kind": "booking",
+          "text": "Physiotherapy · 17 Dec · Booked · Pay ₹3,200 at clinic."
+        },
+        {
+          "claimId": "W20",
+          "kind": "receipt",
+          "amount": 3200,
+          "text": "Physiotherapy · 17 Dec · ₹3,200 paid by UPI · Receipt W20."
+        }
+      ],
+      "events": [
+        "Claim W20 opened.",
+        "Booking added.",
+        "Paid receipt received.",
+        "Approved for ₹3,200."
+      ],
+      "payout": 3200,
+      "reason": "",
+      "notice": "Your claim W20 has been approved. You will receive ₹3,200 by 24 December.",
+      "name": "Kavya Iyer",
+      "city": "Chennai",
+      "hasReceipt": true,
+      "nextAction": null,
+      "benefit": {
+        "limit": 10000,
+        "used": 6800,
+        "remaining": 3200
+      },
+      "reviewable": false,
+      "estimate": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/claims/W20/decision",
+    "data": {
+      "decision": "Approved"
+    },
+    "status": 400,
+    "body": {
+      "error": "This claim is not awaiting a decision."
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/claims/W20",
+    "status": 200,
+    "body": {
+      "id": "W20",
+      "member": "kavya",
+      "service": "Physiotherapy",
+      "date": "17 Dec",
+      "year": 2026,
+      "amount": 3200,
+      "message": "I paid for two sessions together. What happens next?",
+      "status": "Approved",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W20",
+          "kind": "booking",
+          "text": "Physiotherapy · 17 Dec · Booked · Pay ₹3,200 at clinic."
+        },
+        {
+          "claimId": "W20",
+          "kind": "receipt",
+          "amount": 3200,
+          "text": "Physiotherapy · 17 Dec · ₹3,200 paid by UPI · Receipt W20."
+        }
+      ],
+      "events": [
+        "Claim W20 opened.",
+        "Booking added.",
+        "Paid receipt received.",
+        "Approved for ₹3,200."
+      ],
+      "payout": 3200,
+      "reason": "",
+      "notice": "Your claim W20 has been approved. You will receive ₹3,200 by 24 December.",
+      "name": "Kavya Iyer",
+      "city": "Chennai",
+      "hasReceipt": true,
+      "nextAction": null,
+      "benefit": {
+        "limit": 10000,
+        "used": 6800,
+        "remaining": 3200
+      },
+      "reviewable": false,
+      "estimate": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/reset",
+    "data": {},
+    "status": 200,
+    "body": {
+      "reset": true
+    }
+  },
+  {
+    "method": "POST",
+    "source": "browser",
+    "path": "/api/claims/W17/decision",
+    "data": {
+      "decision": "Approved",
+      "reason": ""
+    },
+    "status": 200,
+    "body": {
+      "id": "W17",
+      "member": "priya",
+      "service": "December Wellness Camp · Check-up",
+      "date": "14 Dec",
+      "year": 2026,
+      "amount": 2400,
+      "message": "I paid ₹2,400 for my check-up at the December wellness camp. I sent my paid receipt. Why are you asking me again? My benefits page shows ₹1,500 left. Can I count on that money before Christmas?",
+      "status": "Approved",
+      "reminder": true,
+      "documents": [
+        {
+          "claimId": "W17",
+          "kind": "booking",
+          "text": "December Wellness Camp · Check-up · 14 Dec · Booked · Pay ₹2,400 at clinic."
+        },
+        {
+          "claimId": "W17",
+          "kind": "receipt",
+          "amount": 2400,
+          "text": "December Wellness Camp · Check-up · 14 Dec · ₹2,400 paid by UPI · Receipt W17."
+        }
+      ],
+      "events": [
+        "Claim W17 opened.",
+        "Booking added.",
+        "Reminder saved as a draft. Nothing sent.",
+        "Paid receipt received.",
+        "Approved for ₹1,500."
+      ],
+      "payout": 1500,
+      "reason": "",
+      "notice": "Your claim W17 has been approved. You will receive ₹1,500 by 24 December.",
+      "name": "Priya Nair",
+      "city": "Pune",
+      "hasReceipt": true,
+      "nextAction": null,
+      "benefit": {
+        "limit": 10000,
+        "used": 10000,
+        "remaining": 0
+      },
+      "reviewable": false,
+      "estimate": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/claims/W18",
+    "status": 200,
+    "body": {
+      "id": "W18",
+      "member": "priya",
+      "service": "Eye examination",
+      "date": "15 Dec",
+      "year": 2026,
+      "amount": 1200,
+      "message": "Can you confirm that you have the receipt from the optician?",
+      "status": "Submitted",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W18",
+          "kind": "booking",
+          "text": "Eye examination · 15 Dec · Booked · Pay ₹1,200 at clinic."
+        },
+        {
+          "claimId": "W18",
+          "kind": "receipt",
+          "amount": 1200,
+          "text": "Eye examination · 15 Dec · ₹1,200 paid by UPI · Receipt W18."
+        }
+      ],
+      "events": [
+        "Claim W18 opened.",
+        "Booking added.",
+        "Paid receipt received."
+      ],
+      "name": "Priya Nair",
+      "city": "Pune",
+      "hasReceipt": true,
+      "nextAction": "SEND_FOR_REVIEW",
+      "benefit": {
+        "limit": 10000,
+        "used": 10000,
+        "remaining": 0
+      },
+      "reviewable": true,
+      "estimate": 1200
+    }
+  },
+  {
+    "method": "POST",
+    "source": "browser",
+    "path": "/api/claims/W18/decision",
+    "data": {
+      "decision": "Approved",
+      "reason": ""
+    },
+    "status": 200,
+    "body": {
+      "id": "W18",
+      "member": "priya",
+      "service": "Eye examination",
+      "date": "15 Dec",
+      "year": 2026,
+      "amount": 1200,
+      "message": "Can you confirm that you have the receipt from the optician?",
+      "status": "Approved",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W18",
+          "kind": "booking",
+          "text": "Eye examination · 15 Dec · Booked · Pay ₹1,200 at clinic."
+        },
+        {
+          "claimId": "W18",
+          "kind": "receipt",
+          "amount": 1200,
+          "text": "Eye examination · 15 Dec · ₹1,200 paid by UPI · Receipt W18."
+        }
+      ],
+      "events": [
+        "Claim W18 opened.",
+        "Booking added.",
+        "Paid receipt received.",
+        "Approved for ₹1,200."
+      ],
+      "payout": 1200,
+      "reason": "",
+      "notice": "Your claim W18 has been approved. You will receive ₹1,200 by 24 December.",
+      "name": "Priya Nair",
+      "city": "Pune",
+      "hasReceipt": true,
+      "nextAction": null,
+      "benefit": {
+        "limit": 10000,
+        "used": 11200,
+        "remaining": 0
+      },
+      "reviewable": false,
+      "estimate": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/reset",
+    "data": {},
+    "status": 200,
+    "body": {
+      "reset": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/claims/W21/decision",
+    "data": {
+      "decision": "Approved"
+    },
+    "status": 200,
+    "body": {
+      "id": "W21",
+      "member": "rohan",
+      "service": "Diagnostic tests",
+      "date": "18 Dec",
+      "year": 2026,
+      "amount": 3000,
+      "message": "Here is my paid lab bill. How much of my benefit is left?",
+      "status": "Approved",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W21",
+          "kind": "booking",
+          "text": "Diagnostic tests · 18 Dec · Booked · Pay ₹3,000 at clinic."
+        },
+        {
+          "claimId": "W21",
+          "kind": "receipt",
+          "amount": 3000,
+          "text": "Diagnostic tests · 18 Dec · ₹3,000 paid by UPI · Receipt W21."
+        }
+      ],
+      "events": [
+        "Claim W21 opened.",
+        "Booking added.",
+        "Paid receipt received.",
+        "Approved for ₹3,000."
+      ],
+      "payout": 3000,
+      "reason": "",
+      "notice": "Your claim W21 has been approved. You will receive ₹3,000 by 24 December.",
+      "name": "Rohan Das",
+      "city": "Hyderabad",
+      "hasReceipt": true,
+      "nextAction": null,
+      "benefit": {
+        "limit": 10000,
+        "used": 9000,
+        "remaining": 1000
+      },
+      "reviewable": false,
+      "estimate": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/claims/W22/decision",
+    "data": {
+      "decision": "Approved"
+    },
+    "status": 200,
+    "body": {
+      "id": "W22",
+      "member": "rohan",
+      "service": "Specialist consultation",
+      "date": "19 Dec",
+      "year": 2026,
+      "amount": 2500,
+      "message": "Please check my consultation claim as well.",
+      "status": "Approved",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W22",
+          "kind": "booking",
+          "text": "Specialist consultation · 19 Dec · Booked · Pay ₹2,500 at clinic."
+        },
+        {
+          "claimId": "W22",
+          "kind": "receipt",
+          "amount": 2500,
+          "text": "Specialist consultation · 19 Dec · ₹2,500 paid by UPI · Receipt W22."
+        }
+      ],
+      "events": [
+        "Claim W22 opened.",
+        "Booking added.",
+        "Paid receipt received.",
+        "Approved for ₹2,500."
+      ],
+      "payout": 2500,
+      "reason": "",
+      "notice": "Your claim W22 has been approved. You will receive ₹2,500 by 24 December.",
+      "name": "Rohan Das",
+      "city": "Hyderabad",
+      "hasReceipt": true,
+      "nextAction": null,
+      "benefit": {
+        "limit": 10000,
+        "used": 11500,
+        "remaining": 0
+      },
+      "reviewable": false,
+      "estimate": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/claims/W23/decision",
+    "data": {
+      "decision": "Approved"
+    },
+    "status": 200,
+    "body": {
+      "id": "W23",
+      "member": "ananya",
+      "service": "Dental check-up",
+      "date": "20 Dec",
+      "year": 2026,
+      "amount": 1800,
+      "message": "My dental appointment is booked. What else do you need?",
+      "status": "Approved",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W23",
+          "kind": "booking",
+          "text": "Dental check-up · 20 Dec · Booked · Pay ₹1,800 at clinic."
+        }
+      ],
+      "events": [
+        "Claim W23 opened.",
+        "Booking added.",
+        "Approved for ₹1,800."
+      ],
+      "payout": 1800,
+      "reason": "",
+      "notice": "Your claim W23 has been approved. You will receive ₹1,800 by 24 December.",
+      "name": "Ananya Gupta",
+      "city": "Gurugram",
+      "hasReceipt": false,
+      "nextAction": null,
+      "benefit": {
+        "limit": 10000,
+        "used": 3200,
+        "remaining": 6800
+      },
+      "reviewable": false,
+      "estimate": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/claims/W20/decision",
+    "data": {
+      "decision": "Approved"
+    },
+    "status": 200,
+    "body": {
+      "id": "W20",
+      "member": "kavya",
+      "service": "Physiotherapy",
+      "date": "17 Dec",
+      "year": 2026,
+      "amount": 3200,
+      "message": "I paid for two sessions together. What happens next?",
+      "status": "Approved",
+      "reminder": false,
+      "documents": [
+        {
+          "claimId": "W20",
+          "kind": "booking",
+          "text": "Physiotherapy · 17 Dec · Booked · Pay ₹3,200 at clinic."
+        },
+        {
+          "claimId": "W20",
+          "kind": "receipt",
+          "amount": 3200,
+          "text": "Physiotherapy · 17 Dec · ₹3,200 paid by UPI · Receipt W20."
+        }
+      ],
+      "events": [
+        "Claim W20 opened.",
+        "Booking added.",
+        "Paid receipt received.",
+        "Approved for ₹3,200."
+      ],
+      "payout": 3200,
+      "reason": "",
+      "notice": "Your claim W20 has been approved. You will receive ₹3,200 by 24 December.",
+      "name": "Kavya Iyer",
+      "city": "Chennai",
+      "hasReceipt": true,
+      "nextAction": null,
+      "benefit": {
+        "limit": 10000,
+        "used": 6800,
+        "remaining": 3200
+      },
+      "reviewable": false,
+      "estimate": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/reset",
+    "data": {},
+    "status": 200,
+    "body": {
+      "reset": true
+    }
+  }
+]

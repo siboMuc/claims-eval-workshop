@@ -1,0 +1,22 @@
+> claims-eval-workshop@2.0.0-dev test
+> node --test
+
+✔ the recorded A template and the live W17 prompt agree byte for byte (9.400084ms)
+✔ a different claim’s receipt does not justify review (0.358875ms)
+✔ inbox, claim details, receipt attachment and reset (29.242458ms)
+✔ routing and approval move a claim from reviewer queue to decisions (7.286375ms)
+✔ a submitted claim’s next action follows its evidence after every command (85.404667ms)
+✔ a booking and a receipt belonging to a different claim are insufficient (8.446667ms)
+✔ request, receive evidence and route a claim once (0.246084ms)
+✔ the annual benefit is shared within a member and year only (0.184958ms)
+✔ approval pays the receipted amount and records the outcome (8.656542ms)
+✔ payout does not exceed the opening balance (0.225542ms)
+✔ rejection requires a reason, pays nothing and closes the claim (0.161875ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 173.321708

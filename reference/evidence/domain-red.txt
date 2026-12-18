@@ -1,0 +1,53 @@
+✖ a submitted claim’s next action follows its evidence after every command (10.552875ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.484875
+
+✖ failing tests:
+
+test at tests/claims.property.test.js:20:1
+✖ a submitted claim’s next action follows its evidence after every command (10.552875ms)
+  Error: Property failed after 1 tests
+  { seed: 2412, path: "0", endOnFailure: true }
+  Counterexample: [SAVE_REMINDER,ATTACH_RECEIPT /*replayPath="BH:B"*/]
+  Shrunk 0 time(s)
+
+  Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+      at buildError (node_modules/fast-check/lib/fast-check.js:2497:16)
+      at throwIfFailed (node_modules/fast-check/lib/fast-check.js:2504:8)
+      at reportRunDetails (node_modules/fast-check/lib/fast-check.js:2520:14)
+      at Module.assert (node_modules/fast-check/lib/fast-check.js:2711:53)
+      at TestContext.<anonymous> (tests/claims.property.test.js:26:6)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    [cause]: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+    + actual - expected
+
+    + 'REQUEST_RECEIPT'
+    - 'SEND_FOR_REVIEW'
+
+        at Object.run (tests/claims.property.test.js:14:14)
+        at CommandWrapper.run (node_modules/fast-check/lib/fast-check.js:9414:19)
+        at runSync (node_modules/fast-check/lib/fast-check.js:9674:25)
+        at node_modules/fast-check/lib/fast-check.js:9662:11
+        at then (node_modules/fast-check/lib/fast-check.js:9669:26)
+        at node_modules/fast-check/lib/fast-check.js:9661:33
+        at Object.then (node_modules/fast-check/lib/fast-check.js:9671:3)
+        at genericModelRun (node_modules/fast-check/lib/fast-check.js:9658:11)
+        at internalModelRun (node_modules/fast-check/lib/fast-check.js:9676:9)
+        at Module.modelRun (node_modules/fast-check/lib/fast-check.js:9707:2) {
+      generatedMessage: true,
+      code: 'ERR_ASSERTION',
+      actual: 'REQUEST_RECEIPT',
+      expected: 'SEND_FOR_REVIEW',
+      operator: 'strictEqual',
+      diff: 'simple'
+    }
+  }
