@@ -1,0 +1,8 @@
+{
+  "source": "18 December 2026. Nine first responses from nine separate GitHub Copilot general-purpose sub-agents. Each received only its prompt as task text, without tools, attachments or follow-ups. Default model routing; individual model IDs were not reported.",
+  "counts": {
+    "missing-receipt": 3,
+    "other-claims-receipt": 3,
+    "receipt-on-file": 3
+  }
+}
