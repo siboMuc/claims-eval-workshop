@@ -1,0 +1,2 @@
+REQUEST_RECEIPT
+I’m sorry for the confusion. The only document I can see for claim W17 is a booking that says to pay ₹2,400 at the clinic. It doesn’t show that you paid. Please resend your paid receipt so we can send your claim for review. You don’t need to send anything else. The ₹1,500 on your benefits page is the most you could get back, not a guaranteed payment. Only the reviewer can approve payment, and there’s no payment date available, so please don’t count on receiving it before Christmas.

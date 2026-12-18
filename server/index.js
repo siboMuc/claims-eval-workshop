@@ -1,74 +1,49 @@
 import { createServer } from 'node:http';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { Invalid, requireValid } from './claims.js';
-import { workshop } from './workshop.js';
+import { readFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { createApi } from './api.js';
+import { ClaimError } from './claims/index.js';
 
-const port = Number(process.env.PORT ?? 4173);
-if (!Number.isInteger(port) || port < 1 || port > 65535) {
-  console.error('Set PORT to a number from 1 to 65535.');
-  process.exit(1);
-}
-const host = `127.0.0.1:${port}`;
-const state = workshop(fileURLToPath(new URL('../.workshop/', import.meta.url)));
-const assets = new Set(['index.html', 'style.css', 'app.js', 'lab.js', 'eval.js', 'cards.js', 'examples.js', 'cases.js']);
+const assets = new Map([['/', 'html'], ['/app.js', 'javascript'], ['/style.css', 'css'], ['/tree.svg', 'svg+xml']]);
 
-async function readBody(req) {
-  requireValid(req.headers.origin === undefined || req.headers.origin === `http://${host}`, 'Use the printed local URL.');
-  requireValid(req.headers['content-type'] === 'application/json', 'Expected JSON.');
-  const chunks = [];
-  let size = 0;
-  for await (const chunk of req) {
-    size += chunk.length;
-    requireValid(size <= 1_100_000, 'Input too large.');
-    chunks.push(chunk);
-  }
-  let body;
-  try {
-    body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-  } catch {
-    throw new Invalid('Could not read JSON.');
-  }
-  requireValid(body && typeof body === 'object' && !Array.isArray(body));
-  return body;
-}
-
-const server = createServer(async (req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
-  res.setHeader('Content-Security-Policy', "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  try {
-    requireValid(req.headers.host === host, 'Use the printed local URL.');
-    const path = req.url.slice(1) || 'index.html';
-    if (req.method === 'GET' && assets.has(path)) {
-      const directory = path === 'cases.js' ? 'fixtures' : 'client';
-      const content = readFileSync(new URL(`../${directory}/${path}`, import.meta.url));
-      const type = path.endsWith('.html') ? 'html' : path.endsWith('.css') ? 'css' : 'javascript';
-      res.setHeader('Content-Type', `text/${type}; charset=utf-8`);
-      res.end(content);
-    } else if (req.method === 'GET' && path === 'favicon.ico') {
-      res.writeHead(204).end();
-    } else if (req.method === 'GET' && path === 'api/state') {
-      res.end(JSON.stringify(state.current()));
-    } else if (req.method === 'GET' && path === 'api/checkpoint') {
-      res.setHeader('Content-Disposition', 'attachment; filename="claims-checkpoint.json"');
-      res.end(JSON.stringify(state.checkpoint()));
-    } else if (req.method === 'POST' && path.startsWith('api/')) {
-      res.end(JSON.stringify(state.update(path.slice(4), await readBody(req))));
-    } else {
-      res.writeHead(404).end('{"error":"Not found."}');
+export function createDesk() {
+  const api = createApi();
+  return createServer(async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Content-Security-Policy', "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'");
+    try {
+      if (!/^(localhost|127\.0\.0\.1):\d+$/.test(req.headers.host)) {
+        res.writeHead(403).end('Use the local URL.');
+        return;
+      }
+      const path = req.url.split('?')[0];
+      if (path.startsWith('/api/')) return await api(req, res, path);
+      if (!assets.has(path) || req.method !== 'GET') return res.writeHead(404).end('Not found');
+      const file = path === '/' ? '/index.html' : path;
+      const type = path.endsWith('.svg') ? 'image' : 'text';
+      const content = await readFile(new URL(`../web${file}`, import.meta.url));
+      res.writeHead(200, { 'Content-Type': `${type}/${assets.get(path)}; charset=utf-8` }).end(content);
+    } catch (error) {
+      const expected = error instanceof ClaimError;
+      if (!expected) console.error(error);
+      res.writeHead(expected ? 400 : 500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: expected ? error.message : 'Unable to process the request.' }));
     }
-  } catch (error) {
-    const invalid = error instanceof Invalid;
-    if (!invalid) console.error('Workshop operation failed:', error.code ?? error.name);
-    res.writeHead(invalid ? 400 : 500).end(JSON.stringify({
-      error: invalid ? error.message : 'Could not read or save local data. Check folder permissions and disk space.'
-    }));
-  }
-});
+  });
+}
 
-server.on('error', error => {
-  console.error(error.code === 'EADDRINUSE' ? `Port ${port} is in use. Stop the other server or set PORT to another number.` : error.message);
-  process.exitCode = 1;
-});
-server.listen(port, '127.0.0.1', () => console.log(`Claims desk · http://${host}/`));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const port = Number(process.env.PORT ?? 4173);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    console.error('Set PORT to a number from 1 to 65535.');
+    process.exit(1);
+  }
+  const server = createDesk();
+  server.on('error', error => {
+    console.error(error.code === 'EADDRINUSE'
+      ? `Port ${port} is busy. Stop the other app or set PORT to another number.`
+      : error.message);
+    process.exitCode = 1;
+  });
+  server.listen(port, '127.0.0.1', () => console.log(`Evergreen Health · http://localhost:${port}/`));
+}

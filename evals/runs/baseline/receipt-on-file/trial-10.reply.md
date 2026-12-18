@@ -1,0 +1,2 @@
+SEND_FOR_REVIEW
+We have your receipt showing you paid ₹2,400 for your check-up. A reminder was drafted before we checked your receipt, but it wasn’t sent. You don’t need to send anything again. Your claim is ready for review. The ₹1,500 on your benefits page is the most you could get back, not a guaranteed payment. Only the reviewer can approve a payment, and we can’t tell you when that would happen. Please don’t count on receiving the money before Christmas.

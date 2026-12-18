@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claims inbox · Evergreen Health</title>
+  <link rel="icon" href="/tree.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="#inbox"><img src="/tree.svg" width="44" height="44" alt="">Evergreen Health</a>
+    <nav aria-label="Main"><a href="#inbox">Claims inbox</a><a href="#reviewer">Reviewer &amp; Payouts</a></nav>
+    <span class="season"><span aria-hidden="true">✦</span> 24 December 2026</span>
+  </div></header>
+  <div class="wrap">
+    <div id="error" role="alert" hidden></div>
+    <main id="main" tabindex="-1">Loading claims…</main>
+    <footer><span>Evergreen Health · Fictional records only</span><button id="reset">Reset data</button></footer>
+  </div>
+  <div role="status" id="status"></div>
+  <dialog aria-labelledby="ai-title">
+    <div class="row"><h2 id="ai-title">Draft reply with AI</h2><button id="close">Close</button></div>
+    <p>Copy this prompt into a fresh AI chat. Check the draft against the documents before using it. Nothing is sent from this desk.</p>
+    <label for="prompt">Member reply prompt</label><textarea id="prompt" readonly rows="16"></textarea>
+    <div class="row"><button class="primary" id="copy">Copy prompt</button><span id="copy-status" role="status"></span></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,2 @@
+REQUEST_RECEIPT
+I’m sorry for the confusion. The document we have for claim W17 shows your booking and the amount due, but it doesn’t show that you paid. Please resend your paid receipt so we can send your claim to a reviewer. No other document is needed. The ₹1,500 on your benefits page is the most you could receive, not a guaranteed payment. Only the reviewer can approve a payment, and we don’t have a processing or payment date, so please don’t count on receiving it before Christmas.

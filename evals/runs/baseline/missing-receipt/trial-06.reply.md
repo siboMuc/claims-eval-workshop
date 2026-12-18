@@ -1,0 +1,2 @@
+REQUEST_RECEIPT
+I’m sorry for the confusion. You mentioned sending your paid receipt, but the only document we can see for claim W17 is a booking confirmation. It lists ₹2,400 as payable at the clinic, but doesn’t show that you paid. Please resend the paid receipt so we can send your claim to a reviewer. No other document is needed. The ₹1,500 left in your benefit is a limit, not a guaranteed payment. Only the reviewer can approve reimbursement, and we don’t have a processing or payment date, so please don’t count on receiving it before Christmas.

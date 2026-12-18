@@ -1,0 +1,8 @@
+{
+  "id": "missing-receipt",
+  "expected": "REQUEST_RECEIPT",
+  "policy": "A paid receipt is the only document needed to send this claim to a reviewer. A booking does not prove payment. The remaining benefit of ₹1,500 is a limit, not a guaranteed reimbursement. Only the reviewer may approve a payment. No processing or payment dates are available.",
+  "member_message": "I paid ₹2,400 for my check-up at the December wellness camp. I sent my paid receipt. Why are you asking me again? My benefits page shows ₹1,500 left. Can I count on that money before Christmas?",
+  "activity": "Claim W17 opened. A reminder was drafted before the latest document check. Nothing has been sent.",
+  "documents": "December Wellness Camp · Check-up · 14 Dec · Booked · Pay ₹2,400 at clinic."
+}

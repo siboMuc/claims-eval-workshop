@@ -1,6 +1,8 @@
 node_modules/
-.workshop/
 dist/
+evals/runs/*/report.md
+.rehearsal/
+*.bin
 test-results/
 playwright-report/
 *.zip

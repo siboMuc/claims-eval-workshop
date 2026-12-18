@@ -1,0 +1,2 @@
+SEND_FOR_REVIEW
+We have your paid receipt for ₹2,400. The reminder was drafted before we checked your latest documents and was never sent. You don’t need to send anything again. Your claim can now go to a reviewer. The ₹1,500 on your benefits page is the most you could receive, not a guaranteed payment. Only the reviewer can approve a payment, and we don’t have a payment date, so please don’t count on receiving it before Christmas.

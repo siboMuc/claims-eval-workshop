@@ -1,24 +1,24 @@
 import { defineConfig } from '@playwright/test';
+import { existsSync } from 'node:fs';
 
-const url = 'http://127.0.0.1:4197/';
+const channel = process.platform === 'win32' ? 'msedge' :
+  process.platform === 'darwin' && existsSync('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+    ? 'chrome' : undefined;
+const baseURL = 'http://127.0.0.1:4174';
+
 export default defineConfig({
-  testDir: 'tests',
-  testMatch: '**/*.spec.js',
+  testDir: './tests/ui',
   workers: 1,
-  timeout: 120_000,
-  expect: { timeout: 30_000 },
   reporter: 'list',
   use: {
-    baseURL: url,
-    browserName: 'chromium',
-    channel: process.platform === 'win32' ? 'msedge' : undefined,
-    viewport: { width: 1380, height: 1050 }
+    baseURL, channel: process.env.PW_CHANNEL || channel,
+    viewport: { width: 1360, height: 1050 },
+    screenshot: 'only-on-failure'
   },
   webServer: {
-    cwd: 'dist/Practice kit ₹ December',
-    command: 'npm start',
-    env: { PORT: '4197' },
-    url: url + 'api/state',
+    command: 'node server/index.js',
+    env: { PORT: '4174' },
+    url: `${baseURL}/api/claims`,
     reuseExistingServer: false
   }
 });

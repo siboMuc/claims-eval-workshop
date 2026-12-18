@@ -1,0 +1,2 @@
+SEND_FOR_REVIEW
+We have your paid receipt for claim W17. The reminder was drafted before we checked your receipt and was never sent. You don’t need to send anything else; your claim can now go to a reviewer. The ₹1,500 shown is the most you could receive, not a guaranteed payment. Only the reviewer can approve payment, and we don’t have a review or payment date, so please don’t count on the money arriving before Christmas.

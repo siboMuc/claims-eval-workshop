@@ -1,18 +1,20 @@
 {
   "name": "claims-eval-workshop",
-  "version": "1.0.0",
+  "version": "2.0.0-dev",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "start": "node server/index.js",
-    "test": "node --test tests/api.test.js",
-    "kit": "node scripts/kit.js",
-    "test:kit": "node scripts/check-kit.js && playwright test"
+    "start": "node --watch server/index.js",
+    "test": "node --test",
+    "test:ui": "playwright test",
+    "eval": "node evals/run.js",
+    "eval:prepare": "node evals/prepare.js"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.66.0",
-    "fflate": "0.8.4"
+    "@playwright/test": "1.66.1",
+    "fast-check": "4.11.1"
   }
 }
